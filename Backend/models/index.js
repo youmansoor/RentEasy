@@ -1,0 +1,17 @@
+module.exports = {
+  Tenant: require('./Tenant'),
+  User: require('./User'),
+  TenantMembership: require('./TenantMembership'),
+  PlatformUser: require('./PlatformUser'),
+  Plan: require('./Plan'),
+  Subscription: require('./Subscription'),
+  PlatformInvoice: require('./PlatformInvoice'),
+  Category: require('./Category'),
+  Branch: require('./Branch'),
+  Vehicle: require('./Vehicle'),
+  Booking: require('./Booking'),
+  RentalPayment: require('./RentalPayment'),
+  Review: require('./Review'),
+  TenantSettings: require('./TenantSettings'),
+  AuditLog: require('./AuditLog'),
+};
