@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import '../../core/config/app_config.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/slug_parser.dart';
+import '../../core/storage/preferences_service.dart';
 import '../../models/tenant_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/tenant_provider.dart';
@@ -27,6 +29,136 @@ class _TenantDiscoveryScreenState extends State<TenantDiscoveryScreen> {
   void dispose() {
     _inputController.dispose();
     super.dispose();
+  }
+
+  void _showServerSettings(BuildContext context) {
+    final prefs = context.read<PreferencesService>();
+    final urlController =
+        TextEditingController(text: AppConfig.apiBaseUrl);
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(ctx).viewInsets.bottom,
+        ),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(24, 20, 24, 36),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: AppColors.primarySoft,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(Icons.dns_rounded,
+                        color: AppColors.primary, size: 18),
+                  ),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'API Server URL',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          'Configure the backend server address',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              TextField(
+                controller: urlController,
+                keyboardType: TextInputType.url,
+                autocorrect: false,
+                decoration: const InputDecoration(
+                  labelText: 'Base URL',
+                  hintText: 'http://localhost:5000/api/v1',
+                  prefixIcon: Icon(Icons.link_rounded),
+                ),
+              ),
+              const SizedBox(height: 10),
+              // Quick presets
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  _UrlPreset(
+                    label: 'localhost',
+                    url: 'http://localhost:5000/api/v1',
+                    controller: urlController,
+                  ),
+                  _UrlPreset(
+                    label: 'Android emulator',
+                    url: 'http://10.0.2.2:5000/api/v1',
+                    controller: urlController,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () async {
+                        final nav = Navigator.of(ctx);
+                        final messenger = ScaffoldMessenger.of(context);
+                        await prefs.setCustomApiBaseUrl(null);
+                        AppConfig.setCustomBaseUrl('');
+                        urlController.text = AppConfig.apiBaseUrl;
+                        if (ctx.mounted) nav.pop();
+                        messenger.showSnackBar(
+                          const SnackBar(
+                              content: Text('Reset to default server URL')),
+                        );
+                      },
+                      child: const Text('Reset'),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: () async {
+                        final url = urlController.text.trim();
+                        if (url.isEmpty) return;
+                        final nav = Navigator.of(ctx);
+                        final messenger = ScaffoldMessenger.of(context);
+                        await prefs.setCustomApiBaseUrl(url);
+                        AppConfig.setCustomBaseUrl(url);
+                        if (ctx.mounted) nav.pop();
+                        messenger.showSnackBar(
+                          SnackBar(content: Text('Server URL updated: $url')),
+                        );
+                      },
+                      child: const Text('Save & Apply'),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _lookupBusiness() async {
@@ -122,6 +254,11 @@ class _TenantDiscoveryScreenState extends State<TenantDiscoveryScreen> {
       appBar: AppBar(
         title: const Text('Discover Rental Businesses'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.dns_rounded),
+            tooltip: 'Server Settings',
+            onPressed: () => _showServerSettings(context),
+          ),
           if (!authProvider.isAuthenticated)
             TextButton(
               onPressed: () => context.push('/login'),
@@ -468,6 +605,28 @@ class _ResolvedTenantCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+// ── URL preset chip ─────────────────────────────────────────────────────────
+class _UrlPreset extends StatelessWidget {
+  final String label;
+  final String url;
+  final TextEditingController controller;
+
+  const _UrlPreset({
+    required this.label,
+    required this.url,
+    required this.controller,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ActionChip(
+      label: Text(label),
+      avatar: const Icon(Icons.computer_rounded, size: 14),
+      onPressed: () => controller.text = url,
     );
   }
 }

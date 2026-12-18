@@ -35,35 +35,39 @@ const TenantAdminShell = () => {
 
   const isAdminOrOwner = ['owner', 'admin'].includes(userRole);
 
-  const navItems = [
-    { label: 'Dashboard', to: `/admin/${tenantSlug}`, icon: LayoutDashboard, end: true, show: true },
-    { label: 'Vehicles', to: `/admin/${tenantSlug}/vehicles`, icon: Car, show: true },
-    { label: 'Categories', to: `/admin/${tenantSlug}/categories`, icon: Tags, show: true },
-    { label: 'Branches', to: `/admin/${tenantSlug}/branches`, icon: MapPin, show: true },
-    { label: 'Bookings', to: `/admin/${tenantSlug}/bookings`, icon: CalendarCheck, show: true },
-    { label: 'Payments', to: `/admin/${tenantSlug}/payments`, icon: CreditCard, show: true },
-    { label: 'Customers', to: `/admin/${tenantSlug}/customers`, icon: Users, show: true },
-    { label: 'Reviews', to: `/admin/${tenantSlug}/reviews`, icon: MessageSquare, show: true },
-    { label: 'Staff & Roles', to: `/admin/${tenantSlug}/staff`, icon: UserCog, show: isAdminOrOwner },
-    { label: 'Reports', to: `/admin/${tenantSlug}/reports`, icon: BarChart3, show: isAdminOrOwner },
-    { label: 'Subscription', to: `/admin/${tenantSlug}/subscription`, icon: Crown, show: isAdminOrOwner },
-    { label: 'Business Profile', to: `/admin/${tenantSlug}/profile`, icon: Settings, show: isAdminOrOwner },
-    { label: 'Audit Logs', to: `/admin/${tenantSlug}/audit-logs`, icon: FileText, show: isAdminOrOwner },
-  ].filter((item) => item.show);
+  const operationsNav = [
+    { label: 'Dashboard', to: `/admin/${tenantSlug}`, icon: LayoutDashboard, end: true },
+    { label: 'Vehicles', to: `/admin/${tenantSlug}/vehicles`, icon: Car },
+    { label: 'Categories', to: `/admin/${tenantSlug}/categories`, icon: Tags },
+    { label: 'Branches', to: `/admin/${tenantSlug}/branches`, icon: MapPin },
+    { label: 'Bookings', to: `/admin/${tenantSlug}/bookings`, icon: CalendarCheck },
+    { label: 'Payments', to: `/admin/${tenantSlug}/payments`, icon: CreditCard },
+    { label: 'Customers', to: `/admin/${tenantSlug}/customers`, icon: Users },
+    { label: 'Reviews', to: `/admin/${tenantSlug}/reviews`, icon: MessageSquare },
+  ];
+
+  const adminNav = [
+    { label: 'Staff & Roles', to: `/admin/${tenantSlug}/staff`, icon: UserCog },
+    { label: 'Reports', to: `/admin/${tenantSlug}/reports`, icon: BarChart3 },
+    { label: 'Subscription', to: `/admin/${tenantSlug}/subscription`, icon: Crown },
+    { label: 'Business Profile', to: `/admin/${tenantSlug}/profile`, icon: Settings },
+    { label: 'Audit Logs', to: `/admin/${tenantSlug}/audit-logs`, icon: FileText },
+  ];
 
   return (
     <div className="dashboard-shell">
       <div className={`sidebar-overlay ${sidebarOpen ? 'open' : ''}`} onClick={() => setSidebarOpen(false)} />
 
       <aside className={`dashboard-sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div style={{ padding: '18px 16px', borderBottom: '1px solid var(--border-color)' }}>
+        {/* Business brand header */}
+        <div style={{ padding: '16px 14px', borderBottom: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
               {tenant?.logoUrl ? (
                 <img
                   src={resolveAssetUrl(tenant.logoUrl)}
                   alt={tenant.name}
-                  style={{ width: 34, height: 34, borderRadius: 8, objectFit: 'cover' }}
+                  style={{ width: 36, height: 36, borderRadius: 9, objectFit: 'cover', border: '1px solid var(--border-color)', flexShrink: 0 }}
                 />
               ) : (
                 <div
@@ -71,7 +75,7 @@ const TenantAdminShell = () => {
                     width: 36,
                     height: 36,
                     borderRadius: 10,
-                    background: 'var(--brand-dark)',
+                    background: 'linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-dark-2) 100%)',
                     color: 'var(--brand-volt)',
                     display: 'flex',
                     alignItems: 'center',
@@ -79,20 +83,41 @@ const TenantAdminShell = () => {
                     flexShrink: 0,
                   }}
                 >
-                  <Car size={18} />
+                  <Car size={17} />
                 </div>
               )}
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontWeight: 700, fontSize: '0.925rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div
+                  style={{
+                    fontWeight: 700,
+                    fontSize: '0.9rem',
+                    letterSpacing: '-0.02em',
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                  }}
+                >
                   {tenant?.name || tenantSlug}
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'capitalize' }}>
+                <div
+                  style={{
+                    fontSize: '0.68rem',
+                    color: 'var(--text-muted)',
+                    textTransform: 'capitalize',
+                    fontWeight: 600,
+                    letterSpacing: '0.02em',
+                  }}
+                >
                   {userRole} workspace
                 </div>
               </div>
             </div>
-            <button type="button" className="btn btn-ghost btn-sm mobile-menu-btn" onClick={() => setSidebarOpen(false)}>
-              <X size={18} />
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm mobile-menu-btn"
+              onClick={() => setSidebarOpen(false)}
+            >
+              <X size={16} />
             </button>
           </div>
 
@@ -100,7 +125,7 @@ const TenantAdminShell = () => {
             <select
               aria-label="Switch admin business"
               className="form-select"
-              style={{ marginTop: 12, fontSize: '0.8125rem', padding: '7px 10px' }}
+              style={{ marginTop: 10, fontSize: '0.8rem', padding: '7px 10px' }}
               value={tenantSlug}
               onChange={(e) => {
                 setSidebarOpen(false);
@@ -116,8 +141,10 @@ const TenantAdminShell = () => {
           )}
         </div>
 
-        <nav style={{ padding: 12, flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
-          {navItems.map((item) => {
+        {/* Navigation */}
+        <nav style={{ padding: '10px 10px', flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div className="sidebar-section-label">Operations</div>
+          {operationsNav.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
@@ -127,31 +154,73 @@ const TenantAdminShell = () => {
                 onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) => `sidebar-nav-link ${isActive ? 'active' : ''}`}
               >
-                <Icon size={17} />
+                <Icon size={16} />
                 <span>{item.label}</span>
               </NavLink>
             );
           })}
+
+          {isAdminOrOwner && (
+            <>
+              <div className="sidebar-section-label" style={{ marginTop: 8 }}>Admin</div>
+              {adminNav.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setSidebarOpen(false)}
+                    className={({ isActive }) => `sidebar-nav-link ${isActive ? 'active' : ''}`}
+                  >
+                    <Icon size={16} />
+                    <span>{item.label}</span>
+                  </NavLink>
+                );
+              })}
+            </>
+          )}
         </nav>
 
-        <div style={{ padding: 12, borderTop: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <Link to={`/t/${tenantSlug}`} className="btn btn-secondary btn-sm" style={{ width: '100%' }}>
-            <ExternalLink size={14} /> View Storefront
+        {/* Footer */}
+        <div
+          style={{
+            padding: '10px 10px',
+            borderTop: '1px solid var(--border-color)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 4,
+          }}
+        >
+          <Link
+            to={`/t/${tenantSlug}`}
+            className="sidebar-nav-link"
+            style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}
+          >
+            <ExternalLink size={15} />
+            <span>View Storefront</span>
           </Link>
           <button
             type="button"
-            className="btn btn-ghost btn-sm"
-            style={{ width: '100%', justifyContent: 'flex-start', color: 'var(--danger)' }}
+            className="sidebar-nav-link"
+            style={{
+              border: 'none',
+              background: 'transparent',
+              cursor: 'pointer',
+              color: 'var(--danger)',
+              width: '100%',
+              textAlign: 'left',
+            }}
             onClick={() => {
               logout();
               navigate('/login');
             }}
           >
-            <LogOut size={14} /> Sign Out
+            <LogOut size={15} /> Sign Out
           </button>
         </div>
       </aside>
 
+      {/* Main area */}
       <div className="dashboard-main">
         <header className="dashboard-topbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -164,21 +233,70 @@ const TenantAdminShell = () => {
               <Menu size={20} />
             </button>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>{tenant?.name || tenantSlug}</span>
+              <span style={{ fontWeight: 700, fontSize: '0.9rem', letterSpacing: '-0.01em' }}>
+                {tenant?.name || tenantSlug}
+              </span>
               {tenant?.status && <Badge status={tenant.status} />}
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-              {user?.fullName} <strong style={{ textTransform: 'capitalize' }}>({userRole})</strong>
-            </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                padding: '6px 12px',
+                borderRadius: 999,
+                backgroundColor: 'var(--bg-subtle)',
+                border: '1px solid var(--border-color)',
+              }}
+            >
+              <div
+                style={{
+                  width: 24,
+                  height: 24,
+                  borderRadius: '50%',
+                  background: 'var(--brand-dark)',
+                  color: 'var(--brand-volt)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '0.7rem',
+                  fontWeight: 800,
+                  flexShrink: 0,
+                }}
+              >
+                {user?.fullName?.[0]?.toUpperCase() || 'U'}
+              </div>
+              <span
+                style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-secondary)' }}
+                className="hide-sm"
+              >
+                {user?.fullName}
+              </span>
+              <span
+                style={{
+                  fontSize: '0.65rem',
+                  fontWeight: 700,
+                  textTransform: 'capitalize',
+                  letterSpacing: '0.03em',
+                  background: 'var(--bg-subtle)',
+                  color: 'var(--text-muted)',
+                  padding: '2px 7px',
+                  borderRadius: 999,
+                  border: '1px solid var(--border-color)',
+                }}
+              >
+                {userRole}
+              </span>
+            </div>
           </div>
         </header>
 
         <main className="dashboard-content">
           {error && <ErrorBanner message={error} onRetry={reloadTenant} />}
-          {loading ? <Spinner label="Loading business workspace..." /> : <Outlet />}
+          {loading ? <Spinner label="Loading workspace..." /> : <Outlet />}
         </main>
       </div>
     </div>

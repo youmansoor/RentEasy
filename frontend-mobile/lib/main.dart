@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import 'core/config/app_config.dart';
@@ -138,7 +139,11 @@ class _RentEasyAppState extends State<RentEasyApp> {
       child: MaterialApp.router(
         title: AppConfig.appName,
         debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme(),
+        theme: AppTheme.lightTheme().copyWith(
+          textTheme: GoogleFonts.interTextTheme(
+            AppTheme.lightTheme().textTheme,
+          ),
+        ),
         routerConfig: _router,
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,

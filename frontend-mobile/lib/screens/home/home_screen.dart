@@ -73,18 +73,20 @@ class _HomeScreenState extends State<HomeScreen> {
         ? availableVehicles.take(5).toList()
         : vehicleProvider.vehicles.take(5).toList();
 
-    final firstName = authProvider.user?.fullName.split(' ').first ?? 'Guest';
+    final firstName =
+        authProvider.user?.fullName.split(' ').first ?? 'Guest';
     final isMember = authProvider.hasMembershipFor(tenant.slug);
 
     return Scaffold(
+      // ── AppBar ──────────────────────────────────────────────────────
       appBar: AppBar(
         titleSpacing: 16,
         title: InkWell(
           onTap: () => TenantSessionCoordinator.showSwitchSheet(context),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           child: Row(
             children: [
-              TenantLogo(logoUrl: tenant.logoUrl, size: 36, borderRadius: 10),
+              TenantLogo(logoUrl: tenant.logoUrl, size: 34, borderRadius: 9),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -98,22 +100,31 @@ class _HomeScreenState extends State<HomeScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 16,
+                              fontFamily: 'Inter',
+                              fontSize: 15.5,
                               fontWeight: FontWeight.w700,
+                              letterSpacing: -0.2,
+                              color: AppColors.textPrimary,
                             ),
                           ),
                         ),
-                        const SizedBox(width: 4),
-                        const Icon(Icons.keyboard_arrow_down_rounded, size: 18),
+                        const SizedBox(width: 3),
+                        const Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          size: 16,
+                          color: AppColors.textMuted,
+                        ),
                       ],
                     ),
                     Text(
-                      'RentEasy Storefront • /${tenant.slug}',
+                      '/${tenant.slug}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 11.5,
+                        fontFamily: 'Inter',
+                        fontSize: 11,
                         color: AppColors.textMuted,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
@@ -126,50 +137,102 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             icon: const Icon(Icons.swap_horiz_rounded),
             tooltip: 'Switch Business',
-            onPressed: () => TenantSessionCoordinator.showSwitchSheet(context),
+            color: AppColors.textMuted,
+            onPressed: () =>
+                TenantSessionCoordinator.showSwitchSheet(context),
           ),
         ],
       ),
+
+      // ── Body ────────────────────────────────────────────────────────
       body: RefreshIndicator(
         onRefresh: _refresh,
+        color: AppColors.primary,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
           children: [
-            // Hero welcome banner
+            // ── Hero welcome banner ────────────────────────────────
             Container(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF121923), Color(0xFF202A36)],
+                  colors: [AppColors.brandDark, Color(0xFF1A2535)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [AppShadows.elevated],
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Hello, $firstName 👋',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Hello, $firstName 👋',
+                              style: const TextStyle(
+                                fontFamily: 'Inter',
+                                color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.4,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              tenant.description.isNotEmpty
+                                  ? tenant.description
+                                  : 'Browse available vehicles from ${tenant.name}.',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                color: Colors.white.withValues(alpha: 0.6),
+                                fontSize: 13,
+                                height: 1.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: AppColors.voltAccent.withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(
+                            color: AppColors.voltAccent.withValues(alpha: 0.3),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.circle,
+                                size: 7, color: AppColors.voltAccent),
+                            const SizedBox(width: 5),
+                            Text(
+                              'Live',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                color: AppColors.voltAccent,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    tenant.description.isNotEmpty
-                        ? tenant.description
-                        : 'Browse available vehicles from ${tenant.name}.',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.85),
-                      fontSize: 13.5,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
+
+                  const SizedBox(height: 16),
+
+                  // Search field
                   TextField(
                     controller: _searchController,
                     textInputAction: TextInputAction.search,
@@ -181,22 +244,31 @@ class _HomeScreenState extends State<HomeScreen> {
                       context.go('/explore');
                     },
                     decoration: InputDecoration(
-                      hintText: 'Search vehicle name, brand or model...',
+                      hintText: 'Search vehicles…',
                       filled: true,
                       fillColor: Colors.white,
                       contentPadding: const EdgeInsets.symmetric(vertical: 12),
-                      prefixIcon: const Icon(Icons.search_rounded),
+                      prefixIcon: const Icon(Icons.search_rounded,
+                          color: AppColors.textMuted),
                       suffixIcon: IconButton(
-                        icon: const Icon(Icons.arrow_forward_rounded),
+                        icon: const Icon(Icons.arrow_forward_rounded,
+                            color: AppColors.primary),
                         onPressed: () {
                           context.read<VehicleProvider>().loadVehicles(
                                 tenant.slug,
                                 newFilters: VehicleFilterParams(
-                                  search: _searchController.text,
-                                ),
+                                    search: _searchController.text),
                               );
                           context.go('/explore');
                         },
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
                       ),
                     ),
                   ),
@@ -204,83 +276,79 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
 
-            // Membership prompt if authenticated but not yet a member of this tenant
+            // ── Membership prompt ──────────────────────────────────
             if (authProvider.isAuthenticated && !isMember) ...[
               const SizedBox(height: 14),
-              Card(
-                color: AppColors.info.withValues(alpha: 0.06),
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.person_add_alt_1_rounded,
-                          color: AppColors.primary),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          'Join ${tenant.name} to book vehicles and track rentals.',
-                          style: const TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w500,
-                          ),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: AppColors.primarySoft,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.person_add_alt_1_rounded,
+                        color: AppColors.primary, size: 20),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Join ${tenant.name} to book vehicles and track rentals.',
+                        style: const TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      FilledButton(
-                        onPressed: tenantProvider.isLoading
-                            ? null
-                            : () async {
-                                final ok =
-                                    await tenantProvider.joinActiveTenant();
-                                if (ok && context.mounted) {
-                                  await context
-                                      .read<AuthProvider>()
-                                      .refreshProfileAndMemberships();
-                                  if (context.mounted) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                          content: Text(
-                                              'Joined ${tenant.name}!')),
-                                    );
-                                  }
+                    ),
+                    const SizedBox(width: 8),
+                    FilledButton(
+                      onPressed: tenantProvider.isLoading
+                          ? null
+                          : () async {
+                              final ok =
+                                  await tenantProvider.joinActiveTenant();
+                              if (ok && context.mounted) {
+                                await context
+                                    .read<AuthProvider>()
+                                    .refreshProfileAndMemberships();
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                        content: Text('Joined ${tenant.name}!')),
+                                  );
                                 }
-                              },
-                        child: const Text('Join'),
+                              }
+                            },
+                      style: FilledButton.styleFrom(
+                        minimumSize: Size.zero,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 8),
                       ),
-                    ],
-                  ),
+                      child: const Text('Join'),
+                    ),
+                  ],
                 ),
               ),
             ],
 
-            // Categories
+            // ── Vehicle Categories ─────────────────────────────────
             if (vehicleProvider.categories.isNotEmpty) ...[
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    'Vehicle Categories',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      context
-                          .read<VehicleProvider>()
-                          .loadVehicles(tenant.slug, newFilters: const VehicleFilterParams());
-                      context.go('/explore');
-                    },
-                    child: const Text('See All'),
-                  ),
-                ],
+              const SizedBox(height: 24),
+              _SectionHeader(
+                title: 'Categories',
+                onSeeAll: () {
+                  context.read<VehicleProvider>().loadVehicles(
+                        tenant.slug,
+                        newFilters: const VehicleFilterParams(),
+                      );
+                  context.go('/explore');
+                },
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 10),
               SizedBox(
-                height: 40,
+                height: 38,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: vehicleProvider.categories.length,
@@ -288,7 +356,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemBuilder: (context, index) {
                     final cat = vehicleProvider.categories[index];
                     return ActionChip(
-                      label: Text(cat.name),
+                      label: Text(
+                        cat.name,
+                        style: const TextStyle(fontFamily: 'Inter'),
+                      ),
                       onPressed: () {
                         context.read<VehicleProvider>().loadVehicles(
                               tenant.slug,
@@ -303,18 +374,11 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
 
-            // Branches summary
+            // ── Branches ──────────────────────────────────────────
             if (vehicleProvider.branches.isNotEmpty) ...[
-              const SizedBox(height: 20),
-              const Text(
-                'Pickup Branches',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 22),
+              const _SectionHeader(title: 'Pickup Branches'),
+              const SizedBox(height: 10),
               SizedBox(
                 height: 76,
                 child: ListView.separated(
@@ -324,7 +388,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemBuilder: (context, index) {
                     final branch = vehicleProvider.branches[index];
                     return InkWell(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                       onTap: () {
                         context.read<VehicleProvider>().loadVehicles(
                               tenant.slug,
@@ -334,11 +398,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         context.go('/explore');
                       },
                       child: Container(
-                        width: 210,
-                        padding: const EdgeInsets.all(12),
+                        width: 200,
+                        padding: const EdgeInsets.all(13),
                         decoration: BoxDecoration(
                           color: AppColors.surface,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(14),
                           border: Border.all(color: AppColors.border),
                         ),
                         child: Column(
@@ -347,17 +411,20 @@ class _HomeScreenState extends State<HomeScreen> {
                           children: [
                             Row(
                               children: [
-                                const Icon(Icons.location_on_outlined,
-                                    size: 16, color: AppColors.primary),
-                                const SizedBox(width: 4),
+                                const Icon(Icons.location_on_rounded,
+                                    size: 15, color: AppColors.primary),
+                                const SizedBox(width: 5),
                                 Expanded(
                                   child: Text(
                                     branch.name,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
+                                      fontFamily: 'Inter',
                                       fontWeight: FontWeight.w700,
-                                      fontSize: 13.5,
+                                      fontSize: 13,
+                                      color: AppColors.textPrimary,
+                                      letterSpacing: -0.1,
                                     ),
                                   ),
                                 ),
@@ -367,11 +434,12 @@ class _HomeScreenState extends State<HomeScreen> {
                             Text(
                               branch.address.formatted.isNotEmpty
                                   ? branch.address.formatted
-                                  : 'Branch Code: ${branch.code}',
+                                  : 'Code: ${branch.code}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 12,
+                                fontFamily: 'Inter',
+                                fontSize: 11.5,
                                 color: AppColors.textMuted,
                               ),
                             ),
@@ -384,30 +452,23 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
 
-            // Featured Vehicles
-            const SizedBox(height: 22),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Featured Fleet',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                TextButton(
-                  onPressed: () => context.go('/explore'),
-                  child: const Text('Explore All'),
-                ),
-              ],
+            // ── Featured Fleet ────────────────────────────────────
+            const SizedBox(height: 24),
+            _SectionHeader(
+              title: 'Featured Fleet',
+              onSeeAll: () => context.go('/explore'),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
+
             if (vehicleProvider.isLoading && featured.isEmpty)
               const Padding(
-                padding: EdgeInsets.symmetric(vertical: 40),
-                child: Center(child: CircularProgressIndicator()),
+                padding: EdgeInsets.symmetric(vertical: 48),
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.primary,
+                    strokeWidth: 2,
+                  ),
+                ),
               )
             else if (vehicleProvider.error != null && featured.isEmpty)
               ErrorStateView(
@@ -435,6 +496,39 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+// ── Section header widget ───────────────────────────────────────────────────
+class _SectionHeader extends StatelessWidget {
+  final String title;
+  final VoidCallback? onSeeAll;
+
+  const _SectionHeader({required this.title, this.onSeeAll});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            fontFamily: 'Inter',
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+            letterSpacing: -0.2,
+          ),
+        ),
+        if (onSeeAll != null)
+          TextButton(
+            onPressed: onSeeAll,
+            child: const Text('See All'),
+          ),
+      ],
     );
   }
 }

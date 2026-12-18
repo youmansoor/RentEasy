@@ -26,9 +26,12 @@ class VehicleCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
+        splashColor: AppColors.primary.withValues(alpha: 0.06),
+        highlightColor: AppColors.primary.withValues(alpha: 0.03),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Image + badges
             Stack(
               children: [
                 AspectRatio(
@@ -42,41 +45,85 @@ class VehicleCard extends StatelessWidget {
                         )
                       : _imagePlaceholder(),
                 ),
+
+                // Availability badge
                 Positioned(
-                  top: 12,
-                  right: 12,
+                  top: 10,
+                  right: 10,
                   child: StatusBadge(
                     status: vehicle.isAvailable ? 'Available' : 'Unavailable',
                   ),
                 ),
+
+                // Category pill
                 if (vehicle.category != null)
                   Positioned(
-                    top: 12,
-                    left: 12,
+                    top: 10,
+                    left: 10,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 4),
+                          horizontal: 9, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.65),
+                        color: Colors.black.withValues(alpha: 0.6),
                         borderRadius: BorderRadius.circular(999),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.15),
+                        ),
                       ),
                       child: Text(
                         vehicle.category!.name,
                         style: const TextStyle(
+                          fontFamily: 'Inter',
                           color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.1,
                         ),
+                      ),
+                    ),
+                  ),
+
+                // Rating overlay
+                if (vehicle.reviewCount > 0)
+                  Positioned(
+                    bottom: 10,
+                    right: 10,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: const Color(0xCC0F172A),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.star_rounded,
+                              size: 13, color: Color(0xFFFACC15)),
+                          const SizedBox(width: 3),
+                          Text(
+                            vehicle.averageRating.toStringAsFixed(1),
+                            style: const TextStyle(
+                              fontFamily: 'Inter',
+                              color: Colors.white,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
               ],
             ),
+
+            // Details
             Padding(
               padding: const EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Name & Price row
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -89,25 +136,32 @@ class VehicleCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 16,
+                                fontFamily: 'Inter',
+                                fontSize: 15.5,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.textPrimary,
+                                letterSpacing: -0.2,
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              '${vehicle.brand} ${vehicle.model}${vehicle.year != null ? ' • ${vehicle.year}' : ''}',
+                              [
+                                vehicle.brand,
+                                vehicle.model,
+                                if (vehicle.year != null) '• ${vehicle.year}',
+                              ].join(' '),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 13,
-                                color: AppColors.textSecondary,
+                                fontFamily: 'Inter',
+                                fontSize: 12.5,
+                                color: AppColors.textMuted,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 10),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
@@ -115,14 +169,17 @@ class VehicleCard extends StatelessWidget {
                             Formatters.currency(vehicle.dailyPrice,
                                 currency: currency),
                             style: const TextStyle(
+                              fontFamily: 'Inter',
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                               color: AppColors.primary,
+                              letterSpacing: -0.3,
                             ),
                           ),
                           const Text(
                             '/ day',
                             style: TextStyle(
+                              fontFamily: 'Inter',
                               fontSize: 11,
                               color: AppColors.textMuted,
                             ),
@@ -131,27 +188,26 @@ class VehicleCard extends StatelessWidget {
                       ),
                     ],
                   ),
+
                   const SizedBox(height: 12),
+
+                  // Spec pills
                   Wrap(
-                    spacing: 8,
+                    spacing: 7,
                     runSpacing: 6,
                     children: [
                       _SpecPill(
-                          icon: Icons.settings_outlined,
-                          label: vehicle.transmission),
+                        icon: Icons.settings_rounded,
+                        label: vehicle.transmission,
+                      ),
                       _SpecPill(
-                          icon: Icons.local_gas_station_outlined,
-                          label: vehicle.fuelType),
+                        icon: Icons.local_gas_station_rounded,
+                        label: vehicle.fuelType,
+                      ),
                       _SpecPill(
-                          icon: Icons.event_seat_outlined,
-                          label: '${vehicle.seatingCapacity} Seats'),
-                      if (vehicle.reviewCount > 0)
-                        _SpecPill(
-                          icon: Icons.star_rounded,
-                          label:
-                              '${vehicle.averageRating.toStringAsFixed(1)} (${vehicle.reviewCount})',
-                          iconColor: Colors.amber.shade700,
-                        ),
+                        icon: Icons.event_seat_rounded,
+                        label: '${vehicle.seatingCapacity} seats',
+                      ),
                     ],
                   ),
                 ],
@@ -165,12 +221,12 @@ class VehicleCard extends StatelessWidget {
 
   Widget _imagePlaceholder() {
     return Container(
-      color: AppColors.background,
+      color: AppColors.subtle,
       child: const Center(
         child: Icon(
           Icons.directions_car_filled_rounded,
           size: 46,
-          color: AppColors.textMuted,
+          color: AppColors.border,
         ),
       ),
     );
@@ -182,32 +238,34 @@ class _SpecPill extends StatelessWidget {
   final String label;
   final Color? iconColor;
 
-  const _SpecPill({
-    required this.icon,
-    required this.label,
-    this.iconColor,
-  });
+  const _SpecPill({required this.icon, required this.label, this.iconColor});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: AppColors.subtle,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppColors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: iconColor ?? AppColors.textSecondary),
-          const SizedBox(width: 4),
+          Icon(
+            icon,
+            size: 13,
+            color: iconColor ?? AppColors.textMuted,
+          ),
+          const SizedBox(width: 5),
           Text(
             label,
             style: const TextStyle(
+              fontFamily: 'Inter',
               fontSize: 12,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w600,
               color: AppColors.textSecondary,
+              letterSpacing: -0.1,
             ),
           ),
         ],

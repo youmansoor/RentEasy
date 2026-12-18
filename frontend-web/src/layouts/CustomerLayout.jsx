@@ -17,7 +17,7 @@ const TenantStorefrontShell = () => {
   if (loading) {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Spinner size={32} label={`Loading ${tenantSlug}...`} />
+        <Spinner size={30} label={`Loading ${tenantSlug}…`} />
       </div>
     );
   }
@@ -46,11 +46,13 @@ const TenantStorefrontShell = () => {
 
   const navLinkStyle = ({ isActive }) => ({
     padding: '8px 12px',
-    borderRadius: 6,
+    borderRadius: 8,
     fontSize: '0.875rem',
     fontWeight: isActive ? 700 : 500,
     color: isActive ? 'var(--primary)' : 'var(--text-secondary)',
     backgroundColor: isActive ? 'var(--primary-soft)' : 'transparent',
+    transition: 'all 0.14s ease',
+    letterSpacing: '-0.01em',
   });
 
   const handleTenantSwitch = (e) => {
@@ -62,11 +64,12 @@ const TenantStorefrontShell = () => {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-page)' }}>
-      {/* Top Header */}
+      {/* Top Navbar */}
       <header
         style={{
-          backgroundColor: 'rgba(255, 255, 255, 0.92)',
-          backdropFilter: 'blur(12px)',
+          backgroundColor: 'rgba(255, 255, 255, 0.95)',
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
           borderBottom: '1px solid var(--border-color)',
           position: 'sticky',
           top: 0,
@@ -76,26 +79,33 @@ const TenantStorefrontShell = () => {
         <div
           className="container"
           style={{
-            height: 68,
+            height: 66,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 16,
           }}
         >
-          <Link to={`/t/${tenantSlug}`} style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+          {/* Brand */}
+          <Link to={`/t/${tenantSlug}`} style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flexShrink: 0 }}>
             {tenant.logoUrl ? (
               <img
                 src={resolveAssetUrl(tenant.logoUrl)}
                 alt={tenant.name}
-                style={{ width: 38, height: 38, borderRadius: 8, objectFit: 'cover', border: '1px solid var(--border-color)' }}
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 9,
+                  objectFit: 'cover',
+                  border: '1px solid var(--border-color)',
+                }}
               />
             ) : (
               <div
                 style={{
-                  width: 38,
-                  height: 38,
-                  borderRadius: 8,
+                  width: 36,
+                  height: 36,
+                  borderRadius: 9,
                   background: 'var(--primary)',
                   color: '#fff',
                   display: 'flex',
@@ -104,19 +114,30 @@ const TenantStorefrontShell = () => {
                   flexShrink: 0,
                 }}
               >
-                <Car size={20} />
+                <Car size={18} />
               </div>
             )}
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontWeight: 800, fontSize: '1rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div
+                style={{
+                  fontWeight: 800,
+                  fontSize: '0.95rem',
+                  letterSpacing: '-0.02em',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
                 {tenant.name}
               </div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Powered by RentEasy</div>
+              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+                Powered by RentEasy
+              </div>
             </div>
           </Link>
 
           {/* Desktop Nav */}
-          <nav style={{ display: 'flex', alignItems: 'center', gap: 4 }} className="desktop-nav">
+          <nav style={{ display: 'flex', alignItems: 'center', gap: 2 }} className="desktop-nav">
             <NavLink to={`/t/${tenantSlug}`} end style={navLinkStyle}>
               Home
             </NavLink>
@@ -127,17 +148,17 @@ const TenantStorefrontShell = () => {
               <>
                 <NavLink to={`/t/${tenantSlug}/bookings`} style={navLinkStyle}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                    <CalendarCheck size={15} /> Bookings
+                    <CalendarCheck size={14} /> Bookings
                   </span>
                 </NavLink>
                 <NavLink to={`/t/${tenantSlug}/payments`} style={navLinkStyle}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                    <CreditCard size={15} /> Payments
+                    <CreditCard size={14} /> Payments
                   </span>
                 </NavLink>
                 <NavLink to={`/t/${tenantSlug}/profile`} style={navLinkStyle}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                    <User size={15} /> Profile
+                    <User size={14} /> Profile
                   </span>
                 </NavLink>
               </>
@@ -145,12 +166,12 @@ const TenantStorefrontShell = () => {
           </nav>
 
           {/* Right Actions */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
             {isAuthenticated && customerMemberships.length > 1 && (
               <select
                 aria-label="Switch rental business"
                 className="form-select"
-                style={{ width: 'auto', maxWidth: 170, padding: '6px 10px', fontSize: '0.8125rem' }}
+                style={{ width: 'auto', maxWidth: 170, padding: '6px 10px', fontSize: '0.8rem' }}
                 value={tenantSlug}
                 onChange={handleTenantSwitch}
               >
@@ -164,15 +185,30 @@ const TenantStorefrontShell = () => {
 
             {adminMemberships.some((m) => m.tenantId?.slug === tenantSlug) && (
               <Link to={`/admin/${tenantSlug}`} className="btn btn-sm btn-tenant">
-                <Shield size={14} /> Admin
+                <Shield size={13} /> Admin
               </Link>
             )}
 
             {isAuthenticated ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-secondary)' }} className="hide-sm">
-                  {user.fullName}
-                </span>
+                <div
+                  style={{
+                    width: 30,
+                    height: 30,
+                    borderRadius: '50%',
+                    background: 'var(--primary)',
+                    color: '#fff',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '0.75rem',
+                    fontWeight: 800,
+                    flexShrink: 0,
+                  }}
+                  className="hide-sm"
+                >
+                  {user.fullName?.[0]?.toUpperCase()}
+                </div>
                 <button
                   type="button"
                   onClick={() => {
@@ -182,7 +218,7 @@ const TenantStorefrontShell = () => {
                   className="btn btn-sm btn-secondary"
                   title="Sign out"
                 >
-                  <LogOut size={14} />
+                  <LogOut size={13} />
                   <span className="hide-sm">Logout</span>
                 </button>
               </div>
@@ -212,11 +248,11 @@ const TenantStorefrontShell = () => {
         {mobileOpen && (
           <div
             style={{
-              padding: '12px 20px 18px',
+              padding: '12px 16px 18px',
               borderTop: '1px solid var(--border-color)',
               display: 'flex',
               flexDirection: 'column',
-              gap: 6,
+              gap: 4,
               backgroundColor: 'var(--bg-surface)',
             }}
           >
@@ -239,14 +275,20 @@ const TenantStorefrontShell = () => {
                 </NavLink>
               </>
             )}
-            <Link to="/" style={{ padding: '8px 12px', fontSize: '0.875rem', color: 'var(--text-muted)' }} onClick={() => setMobileOpen(false)}>
-              All RentEasy Businesses
-            </Link>
+            <div style={{ marginTop: 6, paddingTop: 10, borderTop: '1px solid var(--border-color)' }}>
+              <Link
+                to="/"
+                style={{ padding: '8px 12px', fontSize: '0.875rem', color: 'var(--text-muted)', display: 'block' }}
+                onClick={() => setMobileOpen(false)}
+              >
+                ← All RentEasy Businesses
+              </Link>
+            </div>
           </div>
         )}
       </header>
 
-      {/* Main Content */}
+      {/* Page Content */}
       <main style={{ flex: 1 }}>
         <Outlet />
       </main>
@@ -255,8 +297,8 @@ const TenantStorefrontShell = () => {
       <footer
         style={{
           backgroundColor: 'var(--brand-dark)',
-          color: '#cbd5e1',
-          padding: '48px 0 30px',
+          color: '#94a3b8',
+          padding: '48px 0 28px',
           marginTop: 64,
         }}
       >
@@ -264,52 +306,101 @@ const TenantStorefrontShell = () => {
           className="container"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: 28,
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: 32,
           }}
         >
           <div>
-            <h4 style={{ color: '#fff', fontSize: '1.05rem', marginBottom: 8 }}>{tenant.name}</h4>
-            <p style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
-              {tenant.description || 'Reliable vehicle rentals with transparent pricing and verified fleet quality.'}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+              <div
+                style={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: 8,
+                  background: 'var(--brand-volt)',
+                  color: 'var(--brand-dark)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Car size={16} />
+              </div>
+              <h4 style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 800 }}>{tenant.name}</h4>
+            </div>
+            <p style={{ fontSize: '0.84rem', color: '#64748b', lineHeight: 1.65 }}>
+              {tenant.description || 'Reliable vehicle rentals with transparent pricing and a verified fleet.'}
             </p>
           </div>
+
           <div>
-            <h5 style={{ color: '#fff', fontSize: '0.85rem', textTransform: 'uppercase', marginBottom: 10 }}>Quick Links</h5>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: '0.85rem' }}>
-              <Link to={`/t/${tenantSlug}`}>Home</Link>
-              <Link to={`/t/${tenantSlug}/vehicles`}>Browse Vehicles</Link>
-              <Link to={`/t/${tenantSlug}/bookings`}>My Bookings</Link>
-              <Link to="/">RentEasy Marketplace</Link>
+            <h5
+              style={{
+                color: '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                marginBottom: 12,
+              }}
+            >
+              Quick Links
+            </h5>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.84rem' }}>
+              <Link to={`/t/${tenantSlug}`} style={{ color: '#94a3b8', transition: 'color 0.14s' }}>
+                Home
+              </Link>
+              <Link to={`/t/${tenantSlug}/vehicles`} style={{ color: '#94a3b8' }}>
+                Browse Vehicles
+              </Link>
+              <Link to={`/t/${tenantSlug}/bookings`} style={{ color: '#94a3b8' }}>
+                My Bookings
+              </Link>
+              <Link to="/" style={{ color: '#94a3b8' }}>
+                RentEasy Marketplace
+              </Link>
             </div>
           </div>
+
           <div>
-            <h5 style={{ color: '#fff', fontSize: '0.85rem', textTransform: 'uppercase', marginBottom: 10 }}>Contact</h5>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: '0.85rem', color: '#94a3b8' }}>
-              {tenant.email && <span>Email: {tenant.email}</span>}
-              {tenant.phone && <span>Phone: {tenant.phone}</span>}
+            <h5
+              style={{
+                color: '#fff',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                marginBottom: 12,
+              }}
+            >
+              Contact
+            </h5>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 7, fontSize: '0.84rem', color: '#64748b' }}>
+              {tenant.email && <span>✉ {tenant.email}</span>}
+              {tenant.phone && <span>📞 {tenant.phone}</span>}
               {(tenant.address || tenant.city || tenant.country) && (
-                <span>{[tenant.address, tenant.city, tenant.country].filter(Boolean).join(', ')}</span>
+                <span>📍 {[tenant.address, tenant.city, tenant.country].filter(Boolean).join(', ')}</span>
               )}
             </div>
           </div>
         </div>
+
         <div
           className="container"
           style={{
-            marginTop: 28,
-            paddingTop: 18,
+            marginTop: 32,
+            paddingTop: 20,
             borderTop: '1px solid #1e293b',
             display: 'flex',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: 10,
-            fontSize: '0.8rem',
-            color: '#64748b',
+            fontSize: '0.78rem',
+            color: '#475569',
           }}
         >
           <span>© {new Date().getFullYear()} {tenant.name}. All rights reserved.</span>
-          <span>Powered by RentEasy SaaS</span>
+          <span>Powered by <strong style={{ color: '#64748b' }}>RentEasy</strong></span>
         </div>
       </footer>
     </div>

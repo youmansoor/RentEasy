@@ -1,6 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Building2, Car, ArrowRight, ShieldCheck, CheckCircle2, Sparkles, LogOut } from 'lucide-react';
+import {
+  Search,
+  Building2,
+  Car,
+  ArrowRight,
+  ShieldCheck,
+  CheckCircle2,
+  Sparkles,
+  LogOut,
+  Zap,
+  BarChart3,
+  Globe,
+} from 'lucide-react';
 import { tenantService } from '../../services/tenantService';
 import { subscriptionService } from '../../services/subscriptionService';
 import { useAuth } from '../../context/AuthContext';
@@ -29,7 +41,7 @@ export const MarketplaceHomePage = () => {
     e.preventDefault();
     const cleaned = slugInput.trim().toLowerCase();
     if (!cleaned) {
-      setSearchError('Enter a business slug (for example: abc-rent-a-car).');
+      setSearchError('Enter a business slug (e.g. abc-rent-a-car).');
       return;
     }
     setSearching(true);
@@ -47,11 +59,13 @@ export const MarketplaceHomePage = () => {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-page)' }}>
-      {/* Top Navbar */}
+
+      {/* ── Navbar ── */}
       <header
         style={{
-          backgroundColor: 'rgba(255, 255, 255, 0.92)',
-          backdropFilter: 'blur(12px)',
+          backgroundColor: 'rgba(255,255,255,0.95)',
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
           borderBottom: '1px solid var(--border-color)',
           position: 'sticky',
           top: 0,
@@ -60,44 +74,64 @@ export const MarketplaceHomePage = () => {
       >
         <div
           className="container"
-          style={{ height: 72, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}
+          style={{ height: 68, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}
         >
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 11, textDecoration: 'none' }}>
             <div
               style={{
-                width: 40,
-                height: 40,
+                width: 38,
+                height: 38,
                 borderRadius: 11,
-                background: 'var(--brand-dark)',
+                background: 'linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-dark-2) 100%)',
                 color: 'var(--brand-volt)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: 'var(--shadow-sm)',
+                boxShadow: '0 2px 8px rgba(18,25,35,0.2)',
               }}
             >
-              <Car size={20} />
+              <Car size={19} strokeWidth={2.2} />
             </div>
             <div>
-              <div style={{ fontWeight: 800, fontSize: '1.15rem', letterSpacing: '-0.02em' }}>RentEasy</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Premium Mobility SaaS</div>
+              <div style={{ fontWeight: 800, fontSize: '1.1rem', letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
+                RentEasy
+              </div>
+              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 500, letterSpacing: '0.01em' }}>
+                Premium Mobility SaaS
+              </div>
             </div>
           </Link>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <Link to="/register-business" className="btn btn-sm btn-secondary">
               List Your Fleet
             </Link>
-            <Link to="/platform/login" className="btn btn-sm btn-ghost">
-              <ShieldCheck size={15} /> Platform Admin
+            <Link to="/platform/login" className="btn btn-sm btn-ghost" style={{ color: 'var(--text-muted)' }}>
+              <ShieldCheck size={14} /> Platform
             </Link>
             {isAuthenticated ? (
               <>
                 <Link to="/account" className="btn btn-sm btn-secondary">
-                  {user.fullName}
+                  <div
+                    style={{
+                      width: 20,
+                      height: 20,
+                      borderRadius: '50%',
+                      background: 'var(--primary)',
+                      color: '#fff',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '0.65rem',
+                      fontWeight: 800,
+                    }}
+                  >
+                    {user.fullName?.[0]?.toUpperCase()}
+                  </div>
+                  {user.fullName.split(' ')[0]}
                 </Link>
                 <button type="button" onClick={logout} className="btn btn-sm btn-ghost">
-                  <LogOut size={15} /> Logout
+                  <LogOut size={14} />
                 </button>
               </>
             ) : (
@@ -106,7 +140,7 @@ export const MarketplaceHomePage = () => {
                   Sign In
                 </Link>
                 <Link to="/register" className="btn btn-sm btn-primary">
-                  Create Account
+                  Get Started
                 </Link>
               </>
             )}
@@ -114,92 +148,146 @@ export const MarketplaceHomePage = () => {
         </div>
       </header>
 
-      {/* Hero Section */}
+      {/* ── Hero ── */}
       <section
         style={{
-          background: 'radial-gradient(circle at 80% 20%, rgba(83, 109, 254, 0.22), transparent 45%), linear-gradient(135deg, #121923 0%, #202a36 100%)',
+          background:
+            'radial-gradient(ellipse at 75% 10%, rgba(83,109,254,0.28) 0%, transparent 50%), linear-gradient(150deg, #0d1117 0%, #121923 60%, #1a2535 100%)',
           color: '#fff',
-          padding: '76px 0 80px',
+          padding: '80px 0 88px',
+          position: 'relative',
+          overflow: 'hidden',
         }}
       >
-        <div className="container" style={{ maxWidth: 940, textAlign: 'center' }}>
+        {/* Decorative grid */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage:
+              'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
+            backgroundSize: '40px 40px',
+            pointerEvents: 'none',
+          }}
+        />
+
+        <div className="container" style={{ maxWidth: 960, textAlign: 'center', position: 'relative' }}>
+          {/* Pill badge */}
           <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 8,
-              padding: '6px 15px',
+              gap: 7,
+              padding: '5px 14px',
               borderRadius: 999,
-              backgroundColor: 'rgba(197, 243, 106, 0.14)',
-              border: '1px solid rgba(197, 243, 106, 0.35)',
+              backgroundColor: 'rgba(197,243,106,0.12)',
+              border: '1px solid rgba(197,243,106,0.3)',
               color: 'var(--brand-volt)',
-              fontSize: '0.8125rem',
+              fontSize: '0.8rem',
               fontWeight: 600,
-              marginBottom: 20,
+              marginBottom: 24,
+              letterSpacing: '-0.01em',
             }}
           >
-            <Sparkles size={14} /> Independent Rental Storefronts • One Unified Account
+            <Sparkles size={13} />
+            Independent Rental Storefronts · One Unified Account
           </div>
-          <h1 style={{ color: '#fff', fontSize: 'clamp(2.2rem, 5vw, 3.35rem)', fontWeight: 800, marginBottom: 16, letterSpacing: '-0.03em' }}>
-            Your Journey. Your Rules.
+
+          <h1
+            style={{
+              color: '#fff',
+              fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+              fontWeight: 800,
+              marginBottom: 18,
+              letterSpacing: '-0.035em',
+              lineHeight: 1.1,
+            }}
+          >
+            Your Journey.
+            <br />
+            <span style={{ color: 'var(--brand-volt)' }}>Your Rules.</span>
           </h1>
-          <p style={{ color: '#cbd5e1', fontSize: '1.1rem', maxWidth: 660, margin: '0 auto 32px', lineHeight: 1.65 }}>
-            Find the right ride, discover trusted rental partners, and make every journey effortless across one unified platform.
+
+          <p
+            style={{
+              color: '#94a3b8',
+              fontSize: '1.1rem',
+              maxWidth: 580,
+              margin: '0 auto 36px',
+              lineHeight: 1.7,
+            }}
+          >
+            Find trusted rental partners, browse verified fleets, and make every trip effortless — all from one platform.
           </p>
 
+          {/* Search bar */}
           <form
             onSubmit={handleFindBusiness}
             style={{
               display: 'flex',
-              gap: 10,
-              maxWidth: 600,
+              gap: 0,
+              maxWidth: 580,
               margin: '0 auto',
-              background: '#fff',
-              padding: 8,
+              background: 'rgba(255,255,255,0.97)',
               borderRadius: 14,
-              boxShadow: 'var(--shadow-lg)',
-              flexWrap: 'wrap',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+              overflow: 'hidden',
+              border: '1px solid rgba(255,255,255,0.1)',
             }}
           >
-            <div style={{ flex: 1, minWidth: 200, display: 'flex', alignItems: 'center', gap: 10, paddingLeft: 12 }}>
-              <Search size={18} color="#737B87" />
+            <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 10, padding: '0 16px' }}>
+              <Search size={17} color="#737b87" strokeWidth={2} />
               <input
                 type="text"
-                placeholder="Enter business slug (e.g. abc-rent-a-car)"
+                placeholder="Find a rental business (e.g. abc-rent-a-car)"
                 value={slugInput}
                 onChange={(e) => setSlugInput(e.target.value)}
                 style={{
                   border: 'none',
                   outline: 'none',
                   width: '100%',
-                  fontSize: '0.95rem',
+                  fontSize: '0.925rem',
                   color: '#121923',
+                  padding: '14px 0',
+                  background: 'transparent',
                 }}
               />
             </div>
-            <button type="submit" className="btn btn-volt" disabled={searching}>
-              {searching ? 'Searching...' : 'Find Business'}
+            <button
+              type="submit"
+              className="btn btn-volt"
+              disabled={searching}
+              style={{
+                borderRadius: 0,
+                padding: '0 24px',
+                borderLeft: '1px solid #e5e7eb',
+                fontWeight: 700,
+              }}
+            >
+              {searching ? 'Searching…' : 'Find Business'}
             </button>
           </form>
 
+          {/* Trust signals */}
           <div
             style={{
               display: 'flex',
               justifyContent: 'center',
-              gap: 24,
+              gap: 28,
               flexWrap: 'wrap',
-              marginTop: 24,
-              fontSize: '0.82rem',
-              color: '#9aa3b2',
+              marginTop: 22,
+              fontSize: '0.8rem',
+              color: '#4a5568',
             }}
           >
-            <span>✓ Verified Local & Regional Fleets</span>
+            <span>✓ Verified Local Fleets</span>
             <span>✓ Transparent Daily Pricing</span>
-            <span>✓ Instant Booking Tracking</span>
+            <span>✓ Real-time Booking Tracking</span>
           </div>
 
+          {/* Search results */}
           {searchError && (
-            <div style={{ maxWidth: 560, margin: '14px auto 0', textAlign: 'left' }}>
+            <div style={{ maxWidth: 560, margin: '16px auto 0', textAlign: 'left' }}>
               <ErrorBanner message={searchError} />
             </div>
           )}
@@ -223,13 +311,13 @@ export const MarketplaceHomePage = () => {
                   <img
                     src={resolveAssetUrl(foundTenant.logoUrl)}
                     alt={foundTenant.name}
-                    style={{ width: 48, height: 48, borderRadius: 10, objectFit: 'cover' }}
+                    style={{ width: 44, height: 44, borderRadius: 10, objectFit: 'cover', border: '1px solid var(--border-color)' }}
                   />
                 ) : (
                   <div
                     style={{
-                      width: 48,
-                      height: 48,
+                      width: 44,
+                      height: 44,
                       borderRadius: 10,
                       background: 'var(--primary-soft)',
                       color: 'var(--primary)',
@@ -238,13 +326,13 @@ export const MarketplaceHomePage = () => {
                       justifyContent: 'center',
                     }}
                   >
-                    <Building2 size={22} />
+                    <Building2 size={20} />
                   </div>
                 )}
                 <div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>{foundTenant.name}</h3>
-                  <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                    {[foundTenant.city, foundTenant.country].filter(Boolean).join(', ') || foundTenant.slug}
+                  <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>{foundTenant.name}</h3>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                    {[foundTenant.city, foundTenant.country].filter(Boolean).join(', ') || `/${foundTenant.slug}`}
                   </p>
                 </div>
               </div>
@@ -252,46 +340,74 @@ export const MarketplaceHomePage = () => {
                 type="button"
                 className="btn btn-primary btn-sm"
                 onClick={() => navigate(`/t/${foundTenant.slug}`)}
+                style={{ flexShrink: 0 }}
               >
-                Open Storefront <ArrowRight size={14} />
+                Open <ArrowRight size={13} />
               </button>
             </div>
           )}
         </div>
       </section>
 
-      {/* Authenticated User's Workspaces */}
+      {/* ── Authenticated Workspaces ── */}
       {isAuthenticated && (customerMemberships.length > 0 || adminMemberships.length > 0) && (
-        <section className="container" style={{ padding: '40px 20px 10px' }}>
-          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: 6 }}>Your Authorized Businesses</h2>
-          <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: 20 }}>
-            Jump directly into any rental storefront or administrative workspace you belong to.
-          </p>
+        <section className="container" style={{ padding: '44px 24px 12px' }}>
+          <div style={{ marginBottom: 20 }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 800, letterSpacing: '-0.02em' }}>Your Businesses</h2>
+            <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: 4 }}>
+              Jump directly into any storefront or admin workspace you belong to.
+            </p>
+          </div>
           <div className="cards-grid">
             {customerMemberships.map((m) => {
               const t = m.tenantId;
               const isAdmin = ['owner', 'admin', 'staff'].includes(m.role);
               return (
-                <div key={m._id} className="card card-padded" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div
+                  key={m._id}
+                  className="card card-padded"
+                  style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
+                >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
-                    <div>
-                      <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>{t?.name || 'Business'}</h3>
-                      <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>/{t?.slug}</p>
+                    <div style={{ minWidth: 0 }}>
+                      <h3 style={{ fontSize: '1.025rem', fontWeight: 700, letterSpacing: '-0.01em' }}>
+                        {t?.name || 'Business'}
+                      </h3>
+                      <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 2 }}>/{t?.slug}</p>
                     </div>
                     <Badge status={t?.status || 'Active'} />
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                    Role: <strong style={{ textTransform: 'capitalize' }}>{m.role}</strong>
+                  <div
+                    style={{
+                      fontSize: '0.8rem',
+                      color: 'var(--text-muted)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 5,
+                    }}
+                  >
+                    <span
+                      style={{
+                        background: 'var(--bg-subtle)',
+                        border: '1px solid var(--border-color)',
+                        borderRadius: 6,
+                        padding: '2px 8px',
+                        fontWeight: 600,
+                        textTransform: 'capitalize',
+                      }}
+                    >
+                      {m.role}
+                    </span>
                   </div>
                   <div style={{ display: 'flex', gap: 8, marginTop: 'auto', flexWrap: 'wrap' }}>
                     {t?.status === 'Active' && (
                       <Link to={`/t/${t.slug}`} className="btn btn-sm btn-primary">
-                        Open Storefront
+                        Storefront <ArrowRight size={12} />
                       </Link>
                     )}
                     {isAdmin && t?.status === 'Active' && (
                       <Link to={`/admin/${t.slug}`} className="btn btn-sm btn-tenant">
-                        Admin Dashboard
+                        Admin
                       </Link>
                     )}
                   </div>
@@ -302,47 +418,124 @@ export const MarketplaceHomePage = () => {
         </section>
       )}
 
-      {/* SaaS Plans Section */}
-      <section className="container" style={{ padding: '48px 20px' }}>
-        <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 32px' }}>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: 8 }}>Run a Vehicle Rental Business?</h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-            Launch your own branded RentEasy storefront, manage branches, fleet, bookings, and staff on one isolated
-            platform.
+      {/* ── Feature Highlights ── */}
+      <section className="container" style={{ padding: '52px 24px 12px' }}>
+        <div style={{ textAlign: 'center', maxWidth: 580, margin: '0 auto 36px' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, letterSpacing: '-0.025em' }}>
+            Everything a rental business needs
+          </h2>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginTop: 10, lineHeight: 1.6 }}>
+            One platform, full isolation. Each business gets its own branded storefront, staff workspace, and billing.
           </p>
         </div>
 
-        <div className="cards-grid">
-          {plans.map((plan) => (
-            <div key={plan._id} className="card card-padded" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800 }}>{plan.name}</h3>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: 4 }}>{plan.description}</p>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gap: 20,
+          }}
+        >
+          {[
+            {
+              icon: Zap,
+              color: 'var(--brand-volt)',
+              bg: 'rgba(197,243,106,0.1)',
+              title: 'Instant Storefront',
+              desc: 'Go live with your own branded rental site in minutes. Full fleet management included.',
+            },
+            {
+              icon: BarChart3,
+              color: 'var(--primary)',
+              bg: 'var(--primary-soft)',
+              title: 'Operational Insights',
+              desc: 'Dashboard stats, revenue tracking, audit logs, and downloadable reports.',
+            },
+            {
+              icon: Globe,
+              color: '#10b981',
+              bg: '#d1fae5',
+              title: 'Multi-Branch & Staff',
+              desc: 'Manage multiple locations and assign roles to staff with granular permissions.',
+            },
+          ].map(({ icon: Icon, color, bg, title, desc }) => (
+            <div key={title} className="card card-padded" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 12,
+                  background: bg,
+                  color: color,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Icon size={20} strokeWidth={1.8} />
               </div>
               <div>
-                <span style={{ fontSize: '1.75rem', fontWeight: 800 }}>
-                  {formatCurrency(plan.monthlyPrice, plan.currency)}
-                </span>
-                <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}> / month</span>
+                <h3 style={{ fontSize: '0.95rem', fontWeight: 700 }}>{title}</h3>
+                <p style={{ fontSize: '0.845rem', color: 'var(--text-secondary)', marginTop: 5, lineHeight: 1.6 }}>{desc}</p>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <CheckCircle2 size={15} color="#16a34a" /> Up to {plan.limits?.maxVehicles} vehicles
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <CheckCircle2 size={15} color="#16a34a" /> Up to {plan.limits?.maxBranches} branches
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <CheckCircle2 size={15} color="#16a34a" /> Up to {plan.limits?.maxStaff} staff members
-                </div>
-              </div>
-              <Link to="/register-business" className="btn btn-secondary" style={{ marginTop: 'auto' }}>
-                Register Your Business
-              </Link>
             </div>
           ))}
         </div>
       </section>
+
+      {/* ── SaaS Plans ── */}
+      {plans.length > 0 && (
+        <section className="container" style={{ padding: '44px 24px 60px' }}>
+          <div style={{ textAlign: 'center', maxWidth: 560, margin: '0 auto 32px' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, letterSpacing: '-0.025em' }}>
+              Run a Vehicle Rental Business?
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem', marginTop: 10, lineHeight: 1.6 }}>
+              Launch your branded RentEasy storefront. Manage branches, fleet, bookings, and staff on one isolated platform.
+            </p>
+          </div>
+
+          <div className="cards-grid">
+            {plans.map((plan) => (
+              <div
+                key={plan._id}
+                className="card card-padded"
+                style={{ display: 'flex', flexDirection: 'column', gap: 16 }}
+              >
+                <div>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, letterSpacing: '-0.02em' }}>{plan.name}</h3>
+                  <p style={{ fontSize: '0.845rem', color: 'var(--text-secondary)', marginTop: 5 }}>
+                    {plan.description}
+                  </p>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
+                  <span style={{ fontSize: '1.9rem', fontWeight: 800, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
+                    {formatCurrency(plan.monthlyPrice, plan.currency)}
+                  </span>
+                  <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>/month</span>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.845rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-secondary)' }}>
+                    <CheckCircle2 size={14} color="var(--success)" strokeWidth={2.5} />
+                    Up to {plan.limits?.maxVehicles} vehicles
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-secondary)' }}>
+                    <CheckCircle2 size={14} color="var(--success)" strokeWidth={2.5} />
+                    Up to {plan.limits?.maxBranches} branches
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-secondary)' }}>
+                    <CheckCircle2 size={14} color="var(--success)" strokeWidth={2.5} />
+                    Up to {plan.limits?.maxStaff} staff members
+                  </div>
+                </div>
+                <Link to="/register-business" className="btn btn-secondary" style={{ marginTop: 'auto' }}>
+                  Register Your Business
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 };

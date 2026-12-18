@@ -18,6 +18,16 @@ const createApp = () => {
   const corsOptions = {
     origin(origin, callback) {
       if (!origin) return callback(null, true);
+      // In development, allow all localhost/127.0.0.1 origins regardless of port
+      if (env.nodeEnv !== 'production') {
+        if (
+          origin.startsWith('http://localhost:') ||
+          origin.startsWith('http://127.0.0.1:') ||
+          origin.startsWith('http://10.0.2.2:')
+        ) {
+          return callback(null, true);
+        }
+      }
       if (env.frontendWebUrls.length === 0 && env.nodeEnv !== 'production') {
         return callback(null, true);
       }

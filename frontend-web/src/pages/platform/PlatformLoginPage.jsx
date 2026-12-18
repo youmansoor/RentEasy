@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ShieldCheck, ArrowLeft } from 'lucide-react';
+import { ShieldCheck, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { loginSchema } from '../../validators/schemas';
 import { usePlatformAuth } from '../../context/PlatformAuthContext';
 import { useToast } from '../../context/ToastContext';
@@ -15,14 +15,13 @@ export const PlatformLoginPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [apiError, setApiError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm({
-    resolver: zodResolver(loginSchema),
-  });
+  } = useForm({ resolver: zodResolver(loginSchema) });
 
   const onSubmit = async (values) => {
     setApiError('');
@@ -43,97 +42,156 @@ export const PlatformLoginPage = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#090d16',
+        background:
+          'radial-gradient(ellipse at 60% 20%, rgba(83,109,254,0.2), transparent 55%), linear-gradient(145deg, #060b12 0%, #0d1117 100%)',
         padding: 20,
       }}
     >
       <div
-        className="card card-padded"
         style={{
           width: '100%',
           maxWidth: 420,
-          backgroundColor: '#0f172a',
-          borderColor: '#1e293b',
-          color: '#f8fafc',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 0,
         }}
       >
-        <Link
-          to="/"
+        {/* Card */}
+        <div
           style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            fontSize: '0.82rem',
-            color: '#94a3b8',
-            marginBottom: 20,
+            backgroundColor: '#0f172a',
+            border: '1px solid #1e293b',
+            borderRadius: 'var(--radius-xl)',
+            padding: '36px 32px',
+            boxShadow: '0 32px 80px rgba(0,0,0,0.5)',
           }}
         >
-          <ArrowLeft size={14} /> Back to RentEasy Home
-        </Link>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
-          <div
+          <Link
+            to="/"
             style={{
-              width: 44,
-              height: 44,
-              borderRadius: 10,
-              background: 'var(--platform-accent)',
-              color: '#fff',
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              justifyContent: 'center',
+              gap: 6,
+              fontSize: '0.82rem',
+              color: '#475569',
+              marginBottom: 28,
+              fontWeight: 500,
             }}
           >
-            <ShieldCheck size={24} />
+            <ArrowLeft size={13} /> Back to RentEasy
+          </Link>
+
+          {/* Logo */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
+            <div
+              style={{
+                width: 46,
+                height: 46,
+                borderRadius: 13,
+                background: 'linear-gradient(135deg, var(--brand-volt) 0%, #a3e635 100%)',
+                color: 'var(--brand-dark)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <ShieldCheck size={22} strokeWidth={2} />
+            </div>
+            <div>
+              <h1 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fff', letterSpacing: '-0.02em' }}>
+                Platform Control
+              </h1>
+              <p style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 500 }}>
+                Restricted operator access
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff' }}>Platform Super Admin</h1>
-            <p style={{ fontSize: '0.82rem', color: '#94a3b8' }}>Restricted platform operator authentication</p>
-          </div>
+
+          <ErrorBanner message={apiError} />
+
+          <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div className="form-group">
+              <label
+                className="form-label"
+                style={{ color: '#94a3b8' }}
+                htmlFor="platform-email"
+              >
+                Admin Email
+              </label>
+              <input
+                id="platform-email"
+                type="email"
+                className="form-input"
+                style={{
+                  backgroundColor: '#1e293b',
+                  borderColor: '#334155',
+                  color: '#f1f5f9',
+                }}
+                {...register('email')}
+                placeholder="admin@renteasy.local"
+              />
+              {errors.email && <span className="form-error">{errors.email.message}</span>}
+            </div>
+
+            <div className="form-group">
+              <label
+                className="form-label"
+                style={{ color: '#94a3b8' }}
+                htmlFor="platform-password"
+              >
+                Password
+              </label>
+              <div style={{ position: 'relative' }}>
+                <input
+                  id="platform-password"
+                  type={showPassword ? 'text' : 'password'}
+                  className="form-input"
+                  style={{
+                    backgroundColor: '#1e293b',
+                    borderColor: '#334155',
+                    color: '#f1f5f9',
+                    paddingRight: 42,
+                  }}
+                  {...register('password')}
+                  placeholder="••••••••"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  style={{
+                    position: 'absolute',
+                    right: 12,
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'none',
+                    border: 'none',
+                    cursor: 'pointer',
+                    color: '#475569',
+                    padding: 0,
+                    display: 'flex',
+                  }}
+                  tabIndex={-1}
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+              {errors.password && <span className="form-error">{errors.password.message}</span>}
+            </div>
+
+            <button
+              type="submit"
+              className="btn btn-platform btn-lg"
+              disabled={isSubmitting}
+              style={{ marginTop: 6 }}
+            >
+              {isSubmitting ? 'Authenticating…' : 'Sign In to Platform'}
+            </button>
+          </form>
         </div>
 
-        <ErrorBanner message={apiError} />
-
-        <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div className="form-group">
-            <label className="form-label" style={{ color: '#cbd5e1' }} htmlFor="platform-email">
-              Platform Admin Email
-            </label>
-            <input
-              id="platform-email"
-              type="email"
-              className="form-input"
-              style={{ backgroundColor: '#1e293b', borderColor: '#334155', color: '#fff' }}
-              {...register('email')}
-              placeholder="admin@renteasy.local"
-            />
-            {errors.email && <span className="form-error">{errors.email.message}</span>}
-          </div>
-
-          <div className="form-group">
-            <label className="form-label" style={{ color: '#cbd5e1' }} htmlFor="platform-password">
-              Password
-            </label>
-            <input
-              id="platform-password"
-              type="password"
-              className="form-input"
-              style={{ backgroundColor: '#1e293b', borderColor: '#334155', color: '#fff' }}
-              {...register('password')}
-              placeholder="••••••••"
-            />
-            {errors.password && <span className="form-error">{errors.password.message}</span>}
-          </div>
-
-          <button
-            type="submit"
-            className="btn btn-platform"
-            disabled={isSubmitting}
-            style={{ marginTop: 6 }}
-          >
-            {isSubmitting ? 'Authenticating...' : 'Sign In to Platform'}
-          </button>
-        </form>
+        <p style={{ textAlign: 'center', fontSize: '0.78rem', color: '#1e293b', marginTop: 16 }}>
+          This portal is restricted to authorized platform operators only.
+        </p>
       </div>
     </div>
   );

@@ -10,23 +10,23 @@ export const ErrorBanner = ({ message, onRetry }) => {
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: 12,
-        padding: '12px 16px',
-        borderRadius: 'var(--radius-md)',
+        padding: '11px 16px',
+        borderRadius: 'var(--radius-sm)',
         backgroundColor: 'var(--danger-bg)',
         color: 'var(--danger-text)',
         border: '1px solid #fecaca',
         fontSize: '0.875rem',
         marginBottom: 16,
+        fontWeight: 500,
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <AlertTriangle size={18} style={{ flexShrink: 0 }} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+        <AlertTriangle size={16} style={{ flexShrink: 0 }} />
         <span>{message}</span>
       </div>
       {onRetry && (
-        <button type="button" onClick={onRetry} className="btn btn-sm btn-secondary">
-          <RefreshCw size={14} />
-          Retry
+        <button type="button" onClick={onRetry} className="btn btn-sm btn-secondary" style={{ flexShrink: 0 }}>
+          <RefreshCw size={13} /> Retry
         </button>
       )}
     </div>
