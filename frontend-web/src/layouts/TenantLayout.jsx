@@ -68,11 +68,11 @@ const TenantAdminShell = () => {
               ) : (
                 <div
                   style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: 8,
-                    background: 'var(--tenant-accent)',
-                    color: '#fff',
+                    width: 36,
+                    height: 36,
+                    borderRadius: 10,
+                    background: 'var(--brand-dark)',
+                    color: 'var(--brand-volt)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

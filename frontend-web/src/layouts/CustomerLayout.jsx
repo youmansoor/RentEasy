@@ -65,7 +65,8 @@ const TenantStorefrontShell = () => {
       {/* Top Header */}
       <header
         style={{
-          backgroundColor: 'var(--bg-surface)',
+          backgroundColor: 'rgba(255, 255, 255, 0.92)',
+          backdropFilter: 'blur(12px)',
           borderBottom: '1px solid var(--border-color)',
           position: 'sticky',
           top: 0,
@@ -253,10 +254,10 @@ const TenantStorefrontShell = () => {
       {/* Footer */}
       <footer
         style={{
-          backgroundColor: '#0f172a',
+          backgroundColor: 'var(--brand-dark)',
           color: '#cbd5e1',
-          padding: '40px 0 28px',
-          marginTop: 56,
+          padding: '48px 0 30px',
+          marginTop: 64,
         }}
       >
         <div

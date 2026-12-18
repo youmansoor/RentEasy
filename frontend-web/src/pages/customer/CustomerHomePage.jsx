@@ -43,9 +43,9 @@ export const CustomerHomePage = () => {
       {/* Hero */}
       <section
         style={{
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0d9488 100%)',
+          background: 'radial-gradient(circle at 85% 20%, rgba(83, 109, 254, 0.24), transparent 45%), linear-gradient(135deg, #121923 0%, #202a36 100%)',
           color: '#fff',
-          padding: '64px 0 54px',
+          padding: '68px 0 60px',
         }}
       >
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 36, alignItems: 'center' }}>
@@ -55,24 +55,26 @@ export const CustomerHomePage = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 6,
-                padding: '4px 12px',
+                padding: '5px 13px',
                 borderRadius: 999,
-                background: 'rgba(255, 255, 255, 0.12)',
+                background: 'rgba(197, 243, 106, 0.14)',
+                border: '1px solid rgba(197, 243, 106, 0.35)',
+                color: 'var(--brand-volt)',
                 fontSize: '0.8125rem',
                 fontWeight: 600,
-                marginBottom: 14,
+                marginBottom: 16,
               }}
             >
               <ShieldCheck size={15} /> Verified Fleet & Instant Booking
             </div>
-            <h1 style={{ color: '#fff', fontSize: 'clamp(2rem, 4vw, 2.75rem)', fontWeight: 800, marginBottom: 14 }}>
+            <h1 style={{ color: '#fff', fontSize: 'clamp(2rem, 4.2vw, 2.9rem)', fontWeight: 800, marginBottom: 14, letterSpacing: '-0.025em' }}>
               Drive with Confidence from {tenant.name}
             </h1>
-            <p style={{ color: '#cbd5e1', fontSize: '1.05rem', marginBottom: 24, lineHeight: 1.6 }}>
+            <p style={{ color: '#cbd5e1', fontSize: '1.05rem', marginBottom: 26, lineHeight: 1.65 }}>
               {tenant.description || 'Premium vehicles, verified maintenance, transparent pricing, and flexible rental options.'}
             </p>
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <Link to={`/t/${tenantSlug}/vehicles`} className="btn btn-primary btn-lg">
+            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center' }}>
+              <Link to={`/t/${tenantSlug}/vehicles`} className="btn btn-volt btn-lg">
                 Explore All Vehicles <ArrowRight size={16} />
               </Link>
               {branches.length > 0 && (

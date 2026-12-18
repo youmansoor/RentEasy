@@ -48,29 +48,39 @@ export const MarketplaceHomePage = () => {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-page)' }}>
       {/* Top Navbar */}
-      <header style={{ backgroundColor: 'var(--bg-surface)', borderBottom: '1px solid var(--border-color)' }}>
+      <header
+        style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.92)',
+          backdropFilter: 'blur(12px)',
+          borderBottom: '1px solid var(--border-color)',
+          position: 'sticky',
+          top: 0,
+          zIndex: 30,
+        }}
+      >
         <div
           className="container"
-          style={{ height: 68, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}
+          style={{ height: 72, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}
         >
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div
               style={{
-                width: 38,
-                height: 38,
-                borderRadius: 9,
-                background: 'linear-gradient(135deg, #2563eb, #0d9488)',
-                color: '#fff',
+                width: 40,
+                height: 40,
+                borderRadius: 11,
+                background: 'var(--brand-dark)',
+                color: 'var(--brand-volt)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                boxShadow: 'var(--shadow-sm)',
               }}
             >
               <Car size={20} />
             </div>
             <div>
-              <div style={{ fontWeight: 800, fontSize: '1.1rem' }}>RentEasy</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Multi-Tenant Vehicle Rental SaaS</div>
+              <div style={{ fontWeight: 800, fontSize: '1.15rem', letterSpacing: '-0.02em' }}>RentEasy</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Premium Mobility SaaS</div>
             </div>
           </Link>
 
@@ -107,33 +117,34 @@ export const MarketplaceHomePage = () => {
       {/* Hero Section */}
       <section
         style={{
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%)',
+          background: 'radial-gradient(circle at 80% 20%, rgba(83, 109, 254, 0.22), transparent 45%), linear-gradient(135deg, #121923 0%, #202a36 100%)',
           color: '#fff',
-          padding: '64px 0',
+          padding: '76px 0 80px',
         }}
       >
-        <div className="container" style={{ maxWidth: 920, textAlign: 'center' }}>
+        <div className="container" style={{ maxWidth: 940, textAlign: 'center' }}>
           <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
-              padding: '6px 14px',
+              padding: '6px 15px',
               borderRadius: 999,
-              backgroundColor: 'rgba(255,255,255,0.12)',
+              backgroundColor: 'rgba(197, 243, 106, 0.14)',
+              border: '1px solid rgba(197, 243, 106, 0.35)',
+              color: 'var(--brand-volt)',
               fontSize: '0.8125rem',
               fontWeight: 600,
-              marginBottom: 18,
+              marginBottom: 20,
             }}
           >
             <Sparkles size={14} /> Independent Rental Storefronts • One Unified Account
           </div>
-          <h1 style={{ color: '#fff', fontSize: 'clamp(1.9rem, 4vw, 2.85rem)', fontWeight: 800, marginBottom: 14 }}>
-            Rent from Trusted Local & Regional Vehicle Fleets
+          <h1 style={{ color: '#fff', fontSize: 'clamp(2.2rem, 5vw, 3.35rem)', fontWeight: 800, marginBottom: 16, letterSpacing: '-0.03em' }}>
+            Your Journey. Your Rules.
           </h1>
-          <p style={{ color: '#cbd5e1', fontSize: '1.05rem', maxWidth: 660, margin: '0 auto 28px' }}>
-            Enter a rental business slug to open their dedicated storefront, browse live fleet availability, and book
-            vehicles securely.
+          <p style={{ color: '#cbd5e1', fontSize: '1.1rem', maxWidth: 660, margin: '0 auto 32px', lineHeight: 1.65 }}>
+            Find the right ride, discover trusted rental partners, and make every journey effortless across one unified platform.
           </p>
 
           <form
@@ -141,17 +152,17 @@ export const MarketplaceHomePage = () => {
             style={{
               display: 'flex',
               gap: 10,
-              maxWidth: 560,
+              maxWidth: 600,
               margin: '0 auto',
               background: '#fff',
               padding: 8,
-              borderRadius: 12,
+              borderRadius: 14,
               boxShadow: 'var(--shadow-lg)',
               flexWrap: 'wrap',
             }}
           >
-            <div style={{ flex: 1, minWidth: 200, display: 'flex', alignItems: 'center', gap: 8, paddingLeft: 10 }}>
-              <Search size={18} color="#64748b" />
+            <div style={{ flex: 1, minWidth: 200, display: 'flex', alignItems: 'center', gap: 10, paddingLeft: 12 }}>
+              <Search size={18} color="#737B87" />
               <input
                 type="text"
                 placeholder="Enter business slug (e.g. abc-rent-a-car)"
@@ -162,14 +173,30 @@ export const MarketplaceHomePage = () => {
                   outline: 'none',
                   width: '100%',
                   fontSize: '0.95rem',
-                  color: '#0f172a',
+                  color: '#121923',
                 }}
               />
             </div>
-            <button type="submit" className="btn btn-primary" disabled={searching}>
+            <button type="submit" className="btn btn-volt" disabled={searching}>
               {searching ? 'Searching...' : 'Find Business'}
             </button>
           </form>
+
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              gap: 24,
+              flexWrap: 'wrap',
+              marginTop: 24,
+              fontSize: '0.82rem',
+              color: '#9aa3b2',
+            }}
+          >
+            <span>✓ Verified Local & Regional Fleets</span>
+            <span>✓ Transparent Daily Pricing</span>
+            <span>✓ Instant Booking Tracking</span>
+          </div>
 
           {searchError && (
             <div style={{ maxWidth: 560, margin: '14px auto 0', textAlign: 'left' }}>

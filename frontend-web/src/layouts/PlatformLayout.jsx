@@ -32,15 +32,15 @@ export const PlatformLayout = () => {
       <div className={`sidebar-overlay ${sidebarOpen ? 'open' : ''}`} onClick={() => setSidebarOpen(false)} />
 
       <aside className={`dashboard-sidebar platform-theme ${sidebarOpen ? 'open' : ''}`}>
-        <div style={{ padding: '20px 16px', borderBottom: '1px solid #1e293b', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ padding: '20px 16px', borderBottom: '1px solid var(--brand-dark-2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div
               style={{
-                width: 36,
-                height: 36,
-                borderRadius: 9,
-                background: 'var(--platform-accent)',
-                color: '#fff',
+                width: 38,
+                height: 38,
+                borderRadius: 10,
+                background: 'var(--brand-volt)',
+                color: 'var(--brand-dark)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -49,8 +49,8 @@ export const PlatformLayout = () => {
               <ShieldCheck size={20} />
             </div>
             <div>
-              <div style={{ fontWeight: 800, color: '#fff', fontSize: '0.95rem' }}>RentEasy Control</div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Platform Super Admin</div>
+              <div style={{ fontWeight: 800, color: '#fff', fontSize: '0.98rem' }}>RentEasy Control</div>
+              <div style={{ fontSize: '0.72rem', color: '#9aa3b2' }}>Platform Super Admin</div>
             </div>
           </div>
           <button type="button" className="btn btn-ghost btn-sm mobile-menu-btn" onClick={() => setSidebarOpen(false)}>
