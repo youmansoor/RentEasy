@@ -359,6 +359,9 @@ const TenantStorefrontShell = () => {
               <Link to="/" style={{ color: '#94a3b8' }}>
                 RentEasy Marketplace
               </Link>
+              <a href="/downloads/renteasy-mobile.apk" download="RentEasy-Mobile.apk" style={{ color: '#94a3b8' }}>
+                Download Android App (APK)
+              </a>
             </div>
           </div>
 

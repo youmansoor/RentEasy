@@ -12,6 +12,8 @@ import {
   Zap,
   BarChart3,
   Globe,
+  Smartphone,
+  Download,
 } from 'lucide-react';
 import { tenantService } from '../../services/tenantService';
 import { subscriptionService } from '../../services/subscriptionService';
@@ -103,6 +105,9 @@ export const MarketplaceHomePage = () => {
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <a href="#mobile-app" className="btn btn-sm btn-ghost">
+              <Smartphone size={14} /> Mobile App
+            </a>
             <Link to="/register-business" className="btn btn-sm btn-secondary">
               List Your Fleet
             </Link>
@@ -536,6 +541,69 @@ export const MarketplaceHomePage = () => {
           </div>
         </section>
       )}
+
+      {/* ── Mobile App Download ── */}
+      <section id="mobile-app" className="container" style={{ padding: '12px 24px 72px' }}>
+        <div
+          className="card card-padded"
+          style={{
+            background: 'linear-gradient(135deg, #0d1117 0%, #121923 65%, #1a2535 100%)',
+            color: '#fff',
+            border: '1px solid rgba(255,255,255,0.08)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 28,
+            padding: '36px 32px',
+          }}
+        >
+          <div style={{ flex: '1 1 360px', maxWidth: 560 }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 7,
+                padding: '4px 12px',
+                borderRadius: 999,
+                backgroundColor: 'rgba(197,243,106,0.12)',
+                border: '1px solid rgba(197,243,106,0.3)',
+                color: 'var(--brand-volt)',
+                fontSize: '0.76rem',
+                fontWeight: 600,
+                marginBottom: 14,
+              }}
+            >
+              <Smartphone size={13} />
+              RentEasy Android App · v1.0.0
+            </div>
+            <h2 style={{ color: '#fff', fontSize: '1.5rem', fontWeight: 800, letterSpacing: '-0.025em' }}>
+              Rent vehicles on the go
+            </h2>
+            <p style={{ color: '#94a3b8', fontSize: '0.92rem', marginTop: 10, lineHeight: 1.65 }}>
+              Download the RentEasy Android APK directly to browse local fleets, manage bookings, view digital QR passes, and track payments from your phone.
+            </p>
+            <p style={{ color: '#64748b', fontSize: '0.8rem', marginTop: 10 }}>
+              Note: When testing against a local backend, set your server URL in the app under{' '}
+              <strong style={{ color: '#cbd5e1' }}>Profile → API Server URL</strong>.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 10 }}>
+            <a
+              href="/downloads/renteasy-mobile.apk"
+              download="RentEasy-Mobile.apk"
+              className="btn btn-volt"
+              style={{ padding: '13px 24px', fontSize: '0.95rem', fontWeight: 700 }}
+            >
+              <Download size={17} /> Download Android APK
+            </a>
+            <span style={{ fontSize: '0.76rem', color: '#94a3b8' }}>
+              Android 6.0+ · Release build (~55 MB)
+            </span>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
