@@ -145,20 +145,11 @@ export const VehicleDetailPage = () => {
         <ArrowLeft size={15} /> Back to Vehicles
       </Link>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: 32 }} className="responsive-split">
+      <div className="responsive-split--booking">
         {/* Left Column: Visuals & Specs */}
         <div>
           {/* Main Gallery */}
-          <div
-            className="card"
-            style={{
-              height: 380,
-              overflow: 'hidden',
-              position: 'relative',
-              background: '#0f172a',
-              borderRadius: 'var(--radius-lg)',
-            }}
-          >
+          <div className="card vehicle-gallery-box">
             {images.length > 0 ? (
               <img
                 src={resolveAssetUrl(images[activeImageIndex]?.url)}
@@ -299,7 +290,7 @@ export const VehicleDetailPage = () => {
 
             {/* Customer Reviews */}
             <div style={{ marginTop: 32 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>
                   Customer Reviews ({reviews.length})
                 </h3>
@@ -344,7 +335,7 @@ export const VehicleDetailPage = () => {
 
         {/* Right Column: Booking Card */}
         <div>
-          <div className="card card-padded" style={{ position: 'sticky', top: 90 }}>
+          <div className="card card-padded booking-sticky-card">
             <div style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: 16, marginBottom: 16 }}>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Daily Rate</div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>

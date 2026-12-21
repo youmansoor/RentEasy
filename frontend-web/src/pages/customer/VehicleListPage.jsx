@@ -120,7 +120,7 @@ export const VehicleListPage = () => {
 
       <ErrorBanner message={error} />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: 24 }} className="responsive-split">
+      <div className="responsive-split--sidebar">
         {/* Sidebar Filters */}
         <aside
           className={`card card-padded filter-sidebar ${filtersOpen ? 'open' : ''}`}

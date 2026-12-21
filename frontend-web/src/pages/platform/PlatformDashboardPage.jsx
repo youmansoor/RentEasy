@@ -45,7 +45,7 @@ export const PlatformDashboardPage = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h1 style={{ fontSize: '1.65rem', fontWeight: 800 }}>Platform Overview</h1>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
@@ -100,6 +100,8 @@ export const PlatformDashboardPage = () => {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 12,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

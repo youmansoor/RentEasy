@@ -125,7 +125,7 @@ export const TenantBranchesPage = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h1 style={{ fontSize: '1.65rem', fontWeight: 800 }}>Branch Locations</h1>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>

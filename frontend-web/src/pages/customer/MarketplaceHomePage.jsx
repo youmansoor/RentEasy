@@ -14,6 +14,8 @@ import {
   Globe,
   Smartphone,
   Download,
+  Menu,
+  X,
 } from 'lucide-react';
 import { tenantService } from '../../services/tenantService';
 import { subscriptionService } from '../../services/subscriptionService';
@@ -31,6 +33,7 @@ export const MarketplaceHomePage = () => {
   const [searchError, setSearchError] = useState('');
   const [foundTenant, setFoundTenant] = useState(null);
   const [plans, setPlans] = useState([]);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     subscriptionService
@@ -104,7 +107,7 @@ export const MarketplaceHomePage = () => {
             </div>
           </Link>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <a href="#mobile-app" className="btn btn-sm btn-ghost">
               <Smartphone size={14} /> Mobile App
             </a>
@@ -150,7 +153,87 @@ export const MarketplaceHomePage = () => {
               </>
             )}
           </div>
+
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm mobile-menu-btn"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+          >
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
+
+        {mobileOpen && (
+          <div
+            style={{
+              padding: '12px 16px 18px',
+              borderTop: '1px solid var(--border-color)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
+              backgroundColor: 'var(--bg-surface)',
+            }}
+          >
+            <a
+              href="#mobile-app"
+              className="btn btn-sm btn-ghost"
+              style={{ justifyContent: 'flex-start' }}
+              onClick={() => setMobileOpen(false)}
+            >
+              <Smartphone size={14} /> Mobile App
+            </a>
+            <Link
+              to="/register-business"
+              className="btn btn-sm btn-secondary"
+              style={{ justifyContent: 'flex-start' }}
+              onClick={() => setMobileOpen(false)}
+            >
+              List Your Fleet
+            </Link>
+            <Link
+              to="/platform/login"
+              className="btn btn-sm btn-ghost"
+              style={{ justifyContent: 'flex-start', color: 'var(--text-muted)' }}
+              onClick={() => setMobileOpen(false)}
+            >
+              <ShieldCheck size={14} /> Platform Admin
+            </Link>
+            <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: 8, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {isAuthenticated ? (
+                <>
+                  <Link
+                    to="/account"
+                    className="btn btn-sm btn-secondary"
+                    style={{ flex: 1 }}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    Account ({user.fullName.split(' ')[0]})
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      logout();
+                    }}
+                    className="btn btn-sm btn-ghost"
+                  >
+                    <LogOut size={14} /> Sign Out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/login" className="btn btn-sm btn-secondary" style={{ flex: 1 }} onClick={() => setMobileOpen(false)}>
+                    Sign In
+                  </Link>
+                  <Link to="/register" className="btn btn-sm btn-primary" style={{ flex: 1 }} onClick={() => setMobileOpen(false)}>
+                    Get Started
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+        )}
       </header>
 
       {/* ── Hero ── */}
@@ -228,20 +311,10 @@ export const MarketplaceHomePage = () => {
           {/* Search bar */}
           <form
             onSubmit={handleFindBusiness}
-            style={{
-              display: 'flex',
-              gap: 0,
-              maxWidth: 580,
-              margin: '0 auto',
-              background: 'rgba(255,255,255,0.97)',
-              borderRadius: 14,
-              boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
-              overflow: 'hidden',
-              border: '1px solid rgba(255,255,255,0.1)',
-            }}
+            className="marketplace-search-form"
           >
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 10, padding: '0 16px' }}>
-              <Search size={17} color="#737b87" strokeWidth={2} />
+              <Search size={17} color="#737b87" strokeWidth={2} style={{ flexShrink: 0 }} />
               <input
                 type="text"
                 placeholder="Find a rental business (e.g. abc-rent-a-car)"
@@ -260,14 +333,8 @@ export const MarketplaceHomePage = () => {
             </div>
             <button
               type="submit"
-              className="btn btn-volt"
+              className="btn btn-volt marketplace-search-btn"
               disabled={searching}
-              style={{
-                borderRadius: 0,
-                padding: '0 24px',
-                borderLeft: '1px solid #e5e7eb',
-                fontWeight: 700,
-              }}
             >
               {searching ? 'Searching…' : 'Find Business'}
             </button>
@@ -308,6 +375,7 @@ export const MarketplaceHomePage = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
                 gap: 16,
               }}
             >
@@ -545,20 +613,9 @@ export const MarketplaceHomePage = () => {
       {/* ── Mobile App Download ── */}
       <section id="mobile-app" className="container" style={{ padding: '12px 24px 72px' }}>
         <div
-          className="card card-padded"
-          style={{
-            background: 'linear-gradient(135deg, #0d1117 0%, #121923 65%, #1a2535 100%)',
-            color: '#fff',
-            border: '1px solid rgba(255,255,255,0.08)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: 28,
-            padding: '36px 32px',
-          }}
+          className="card card-padded mobile-app-banner"
         >
-          <div style={{ flex: '1 1 360px', maxWidth: 560 }}>
+          <div style={{ flex: '1 1 260px', maxWidth: 560 }}>
             <div
               style={{
                 display: 'inline-flex',

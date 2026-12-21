@@ -65,7 +65,7 @@ export const TenantDashboardPage = () => {
             Overview of fleet operations, revenue, and active bookings for {tenant?.name}
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <Link to={`/admin/${tenantSlug}/vehicles`} className="btn btn-tenant btn-sm">
             Manage Fleet
           </Link>
@@ -143,7 +143,7 @@ export const TenantDashboardPage = () => {
 
       {/* Recent Bookings Table */}
       <div className="card">
-        <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
           <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>Recent Booking Activity</h3>
           <Link to={`/admin/${tenantSlug}/bookings`} style={{ fontSize: '0.82rem', color: 'var(--tenant-accent)', fontWeight: 600 }}>
             All Bookings →

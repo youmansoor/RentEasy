@@ -139,6 +139,75 @@ textarea {
   padding: 0 24px;
 }
 
+.responsive-split--sidebar {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.responsive-split--booking {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
+  align-items: start;
+}
+
+.booking-sticky-card {
+  position: sticky;
+  top: 90px;
+}
+
+.vehicle-gallery-box {
+  height: 380px;
+  overflow: hidden;
+  position: relative;
+  background: #0f172a;
+  border-radius: var(--radius-lg);
+}
+
+.auth-form-panel {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-color);
+}
+
+.marketplace-search-form {
+  display: flex;
+  gap: 0;
+  max-width: 580px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.marketplace-search-btn {
+  border-radius: 0;
+  padding: 0 24px;
+  border-left: 1px solid #e5e7eb;
+  font-weight: 700;
+}
+
+.mobile-app-banner {
+  background: linear-gradient(135deg, #0d1117 0%, #121923 65%, #1a2535 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 36px 32px;
+}
+
 /* =====================
    BUTTONS
 ===================== */
@@ -443,13 +512,13 @@ textarea {
 ===================== */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: 18px;
 }
 
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 22px;
 }
 
@@ -750,6 +819,39 @@ textarea {
     display: none !important;
   }
 
+  .responsive-split--sidebar,
+  .responsive-split--booking {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .filter-sidebar {
+    display: none !important;
+  }
+
+  .filter-sidebar.open {
+    display: flex !important;
+  }
+
+  .booking-sticky-card {
+    position: static;
+    top: auto;
+  }
+
+  .auth-form-panel {
+    max-width: 100%;
+    border-left: none;
+    padding: 32px 24px;
+    align-items: stretch;
+  }
+
+  .auth-form-panel > * {
+    width: 100%;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .dashboard-sidebar {
     position: fixed;
     top: 0;
@@ -758,6 +860,7 @@ textarea {
     z-index: 50;
     transform: translateX(-100%);
     width: 280px;
+    max-width: 85vw;
   }
 
   .dashboard-sidebar.open {
@@ -776,6 +879,7 @@ textarea {
 
   .dashboard-topbar {
     padding: 0 16px;
+    gap: 10px;
   }
 
   .dashboard-content {
@@ -783,7 +887,7 @@ textarea {
   }
 
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cards-grid {
@@ -794,6 +898,49 @@ textarea {
 @media (max-width: 600px) {
   .stats-grid {
     grid-template-columns: 1fr;
+  }
+
+  .page-title {
+    font-size: 1.35rem;
+  }
+
+  .card-padded {
+    padding: 16px;
+  }
+
+  .vehicle-gallery-box {
+    height: 240px;
+  }
+
+  .modal-header {
+    padding: 14px 16px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .toast-stack {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+
+  .marketplace-search-form {
+    flex-direction: column;
+  }
+
+  .marketplace-search-btn {
+    border-left: none;
+    border-top: 1px solid #e5e7eb;
+    padding: 13px 20px;
+    width: 100%;
+  }
+
+  .mobile-app-banner {
+    padding: 24px 20px;
+    gap: 20px;
   }
 }
 

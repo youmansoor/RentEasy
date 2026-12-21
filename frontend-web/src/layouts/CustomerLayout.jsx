@@ -87,7 +87,7 @@ const TenantStorefrontShell = () => {
           }}
         >
           {/* Brand */}
-          <Link to={`/t/${tenantSlug}`} style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flexShrink: 0 }}>
+          <Link to={`/t/${tenantSlug}`} style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: '0 1 auto' }}>
             {tenant.logoUrl ? (
               <img
                 src={resolveAssetUrl(tenant.logoUrl)}
@@ -170,7 +170,7 @@ const TenantStorefrontShell = () => {
             {isAuthenticated && customerMemberships.length > 1 && (
               <select
                 aria-label="Switch rental business"
-                className="form-select"
+                className="form-select hide-sm"
                 style={{ width: 'auto', maxWidth: 170, padding: '6px 10px', fontSize: '0.8rem' }}
                 value={tenantSlug}
                 onChange={handleTenantSwitch}
@@ -274,6 +274,29 @@ const TenantStorefrontShell = () => {
                   Profile & Settings
                 </NavLink>
               </>
+            )}
+            {isAuthenticated && customerMemberships.length > 1 && (
+              <div style={{ marginTop: 8, paddingTop: 10, borderTop: '1px solid var(--border-color)' }}>
+                <label className="form-label" style={{ display: 'block', marginBottom: 6, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  Switch Business
+                </label>
+                <select
+                  aria-label="Switch rental business (mobile)"
+                  className="form-select"
+                  style={{ width: '100%', padding: '8px 10px', fontSize: '0.85rem' }}
+                  value={tenantSlug}
+                  onChange={(e) => {
+                    setMobileOpen(false);
+                    handleTenantSwitch(e);
+                  }}
+                >
+                  {customerMemberships.map((m) => (
+                    <option key={m._id} value={m.tenantId?.slug}>
+                      {m.tenantId?.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
             )}
             <div style={{ marginTop: 6, paddingTop: 10, borderTop: '1px solid var(--border-color)' }}>
               <Link

@@ -223,7 +223,7 @@ const TenantAdminShell = () => {
       {/* Main area */}
       <div className="dashboard-main">
         <header className="dashboard-topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
             <button
               type="button"
               className="btn btn-ghost btn-sm mobile-menu-btn"
@@ -232,8 +232,8 @@ const TenantAdminShell = () => {
             >
               <Menu size={20} />
             </button>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontWeight: 700, fontSize: '0.9rem', letterSpacing: '-0.01em' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+              <span className="truncate" style={{ fontWeight: 700, fontSize: '0.9rem', letterSpacing: '-0.01em' }}>
                 {tenant?.name || tenantSlug}
               </span>
               {tenant?.status && <Badge status={tenant.status} />}

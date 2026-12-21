@@ -48,7 +48,7 @@ export const CustomerHomePage = () => {
           padding: '68px 0 60px',
         }}
       >
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 36, alignItems: 'center' }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 36, alignItems: 'center' }}>
           <div>
             <div
               style={{
@@ -124,7 +124,7 @@ export const CustomerHomePage = () => {
       {/* Categories */}
       {categories.length > 0 && (
         <section className="container" style={{ padding: '44px 20px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 18 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
             <div>
               <h2 style={{ fontSize: '1.35rem', fontWeight: 800 }}>Explore by Category</h2>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Find the perfect vehicle type for your trip</p>
@@ -158,7 +158,7 @@ export const CustomerHomePage = () => {
 
       {/* Featured Vehicles */}
       <section className="container" style={{ padding: '36px 20px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 20 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
           <div>
             <h2 style={{ fontSize: '1.35rem', fontWeight: 800 }}>Featured Fleet</h2>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Handpicked vehicles ready for immediate rental</p>
@@ -245,7 +245,7 @@ export const CustomerHomePage = () => {
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>We deliver an effortless rental experience backed by modern digital management.</p>
         </div>
 
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 24 }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 24 }}>
           <div className="card card-padded" style={{ textAlign: 'center' }}>
             <Award size={32} color="var(--primary)" style={{ margin: '0 auto 12px' }} />
             <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 6 }}>Certified Fleet</h3>

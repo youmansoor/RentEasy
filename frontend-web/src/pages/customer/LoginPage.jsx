@@ -111,18 +111,7 @@ export const LoginPage = () => {
       </div>
 
       {/* Right form panel */}
-      <div
-        style={{
-          width: '100%',
-          maxWidth: 480,
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          padding: '40px 40px',
-          backgroundColor: 'var(--bg-surface)',
-          borderLeft: '1px solid var(--border-color)',
-        }}
-      >
+      <div className="auth-form-panel">
         <Link
           to="/"
           style={{

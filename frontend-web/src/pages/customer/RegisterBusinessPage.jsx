@@ -58,7 +58,7 @@ export const RegisterBusinessPage = () => {
             <code>{createdResult.tenant?.slug}</code> and is currently <strong>Pending</strong> Platform Super Admin
             approval.
           </p>
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/" className="btn btn-primary">
               Return Home
             </Link>

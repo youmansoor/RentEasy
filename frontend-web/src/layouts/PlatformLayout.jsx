@@ -132,7 +132,7 @@ export const PlatformLayout = () => {
       <div className="dashboard-main">
         {/* Topbar */}
         <header className="dashboard-topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
             <button
               type="button"
               className="btn btn-ghost btn-sm mobile-menu-btn"
@@ -141,7 +141,7 @@ export const PlatformLayout = () => {
             >
               <Menu size={20} />
             </button>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
               <div
                 style={{
                   width: 28,
@@ -152,11 +152,12 @@ export const PlatformLayout = () => {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  flexShrink: 0,
                 }}
               >
                 <ShieldCheck size={14} />
               </div>
-              <span style={{ fontWeight: 700, fontSize: '0.9rem', letterSpacing: '-0.01em' }}>
+              <span className="truncate" style={{ fontWeight: 700, fontSize: '0.9rem', letterSpacing: '-0.01em' }}>
                 Platform Administration
               </span>
             </div>
@@ -190,7 +191,7 @@ export const PlatformLayout = () => {
               >
                 {platformUser?.fullName?.[0]?.toUpperCase() || 'A'}
               </div>
-              <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
+              <span className="hide-sm" style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
                 {platformUser?.fullName}
               </span>
               <span
